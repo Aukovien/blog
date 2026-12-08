@@ -1,0 +1,18 @@
+{{- /* search index, posts only */ -}}
+{{- $index := slice -}}
+{{- range where .Site.RegularPages "Type" "posts" -}}
+  {{- if not .Params.excludeFromSearch -}}
+    {{- $entry := dict
+      "title" (.Title | emojify | safeJS)
+      "summary" (.Description | default (.Summary | plainify | htmlUnescape) | safeJS)
+      "content" (.Plain | safeJS)
+      "permalink" .RelPermalink
+      "externalUrl" .Params.externalUrl
+    -}}
+    {{- if .Date -}}
+      {{- $entry = merge $entry (dict "date" (.Date | time.Format (.Site.Language.Params.dateFormat | default ":date_long"))) -}}
+    {{- end -}}
+    {{- $index = $index | append $entry -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

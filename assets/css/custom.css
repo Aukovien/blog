@@ -1,0 +1,229 @@
+/* fonts are loaded in layouts/partials/extend-head.html */
+html,
+body {
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+}
+
+:root {
+  --title-font: "Space Grotesk", system-ui, sans-serif;
+  --title-weight: 600;
+  --title-tracking: -0.02em;
+}
+
+h1, h2, h3, h4,
+.prose :is(h1, h2, h3, h4) {
+  font-family: var(--title-font);
+  font-weight: var(--title-weight);
+  letter-spacing: var(--title-tracking);
+}
+
+code, kbd, pre, samp {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+/* make the dotted borders (contents sidebar, prev/next) solid */
+.border-dotted {
+  border-style: solid;
+}
+
+/* drop cap */
+.article-content > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--title-font);
+  font-weight: 600;
+  font-size: 3.3em;
+  line-height: 0.8;
+  padding: 0.06em 0.1em 0 0;
+  color: rgb(var(--color-primary-600));
+}
+.dark .article-content > p:first-of-type::first-letter {
+  color: rgb(var(--color-primary-400));
+}
+
+/* draw hr as three small diamonds */
+.article-content > hr {
+  height: auto;
+  margin: 2.4em auto;
+  border: 0;
+  background: none;
+  overflow: visible;
+  text-align: center;
+  line-height: 1;
+  color: rgb(var(--color-neutral-500));
+}
+.dark .article-content > hr {
+  color: rgb(var(--color-neutral-400));
+}
+.article-content > hr::after {
+  content: "";
+  display: inline-block;
+  width: 44px;
+  height: 8px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='8'%3E%3Cpath d='M4 0l4 4-4 4-4-4zM22 0l4 4-4 4-4-4zM40 0l4 4-4 4-4-4z'/%3E%3C/svg%3E") center / 44px 8px no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='8'%3E%3Cpath d='M4 0l4 4-4 4-4-4zM22 0l4 4-4 4-4-4zM40 0l4 4-4 4-4-4z'/%3E%3C/svg%3E") center / 44px 8px no-repeat;
+}
+.article-content figure {
+  padding: 10px 10px 8px;
+  background: rgb(var(--color-neutral-50));
+  border: 1px solid rgb(var(--color-neutral-200));
+  border-radius: 2px;
+}
+.dark .article-content figure {
+  background: color-mix(in srgb, rgb(var(--color-neutral-700)) 45%, rgb(var(--color-neutral-800)));
+  border-color: rgb(var(--color-neutral-700));
+}
+.article-content figure img {
+  margin: 0;
+  border-radius: 0;
+}
+.article-content figcaption {
+  margin-top: 8px;
+  text-align: left;
+}
+.article-content .gallery img {
+  padding: 6px;
+  background: rgb(var(--color-neutral-50));
+  border: 1px solid rgb(var(--color-neutral-200));
+  border-radius: 2px;
+}
+.dark .article-content .gallery img {
+  background: color-mix(in srgb, rgb(var(--color-neutral-700)) 45%, rgb(var(--color-neutral-800)));
+  border-color: rgb(var(--color-neutral-700));
+}
+
+.thumbnail_card {
+  aspect-ratio: 2.4;
+}
+/* list column is wider than a card so these can be flatter */
+.article-link--simple .thumbnail {
+  aspect-ratio: 3.2;
+}
+
+/* home and post list */
+main:has(.article-link--simple) {
+  width: 100%;
+  max-width: 42rem;
+  margin-inline: auto;
+}
+
+.home-intro {
+  padding: 3.5rem 0 3.25rem;
+}
+.home-intro h1 {
+  font-size: 2.4rem;
+  line-height: 1.1;
+  color: rgb(var(--color-neutral-900));
+}
+.dark .home-intro h1 {
+  color: rgb(var(--color-neutral));
+}
+.home-intro__line {
+  margin-top: 0.9rem;
+  font: 400 0.85rem/1.6 "IBM Plex Mono", ui-monospace, monospace;
+  color: rgb(var(--color-neutral-500));
+}
+.dark .home-intro__line {
+  color: rgb(var(--color-neutral-400));
+}
+.home-intro__links {
+  display: flex;
+  gap: 1.1rem;
+  margin-top: 1.4rem;
+  font-size: 1.3rem;
+}
+.home-intro__links a {
+  color: rgb(var(--color-primary-600));
+  transition: color 0.15s;
+}
+.dark .home-intro__links a {
+  color: rgb(var(--color-primary-400));
+}
+.home-intro__links a:hover {
+  color: rgb(var(--color-neutral-900));
+}
+.dark .home-intro__links a:hover {
+  color: rgb(var(--color-neutral));
+}
+
+main:has(.article-link--simple) > section > h2 {
+  margin: 0 0 1.75rem;
+  font: 500 0.75rem/1 "IBM Plex Mono", ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgb(var(--color-neutral-500));
+}
+.dark main:has(.article-link--simple) > section > h2 {
+  color: rgb(var(--color-neutral-400));
+}
+
+main .article-link--simple {
+  flex-direction: column;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid rgb(var(--color-neutral-200));
+}
+.dark main .article-link--simple {
+  border-color: rgb(var(--color-neutral-700));
+}
+main .article-link--simple > .px-6.pt-4.pb-2 {
+  display: none;
+}
+main .article-link--simple .article-link__summary {
+  -webkit-line-clamp: 2;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+main .article-link--simple .thumbnail {
+  width: 100%;
+  min-height: 0;
+  margin: 0 0 1rem;
+  border-radius: 0.375rem;
+  box-shadow: none;
+}
+main .article-link--simple .thumbnail + div {
+  margin-top: 0;
+}
+
+#search-query:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* corner leaves, from a photo by Maddy Weiss on Unsplash (k230Sk7euso) */
+:root {
+  --corner-colour: rgba(38, 43, 40, 0.11);
+  --corner-mask: url("../bg/tree-leaves.avif") center / 100% 100% no-repeat;
+}
+.dark {
+  /* dark mode shows the light between the leaves instead */
+  --corner-colour: rgba(106, 170, 114, 0.11);
+  --corner-mask: url("../bg/tree-gaps.avif") center / 100% 100% no-repeat;
+}
+body::before,
+#site-footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--corner-colour);
+  -webkit-mask: var(--corner-mask);
+  mask: var(--corner-mask);
+}
+body::before {
+  top: 0;
+  right: 0;
+  width: min(760px, 70vw);
+  aspect-ratio: 1000 / 880;
+}
+#site-footer {
+  position: relative;
+}
+#site-footer::before {
+  bottom: 0;
+  left: calc(50% - 50vw);
+  width: min(640px, 64vw);
+  aspect-ratio: 1000 / 880;
+  transform: rotate(180deg);
+}

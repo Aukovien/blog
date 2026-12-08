@@ -1,0 +1,14 @@
+<article class="home-intro">
+  {{ with .Title }}<h1>{{ . }}</h1>{{ end }}
+  {{ with .Description }}<p class="home-intro__line">{{ . }}</p>{{ end }}
+  {{ with site.Params.author.links }}
+    <div class="home-intro__links">
+      {{ range . }}
+        {{ range $name, $url := . }}
+          <a href="{{ $url }}" target="_blank" rel="me noopener noreferrer" aria-label="{{ $name }}" title="{{ $name }}">{{ partial "icon.html" $name }}</a>
+        {{ end }}
+      {{ end }}
+    </div>
+  {{ end }}
+  {{ with .Content }}<section class="prose dark:prose-invert">{{ . }}</section>{{ end }}
+</article>

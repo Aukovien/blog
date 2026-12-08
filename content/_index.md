@@ -1,3 +1,4 @@
 ---
-# homeInfoParams in hugo.toml handles the header above the post list.
+title: "writing"
+description: "notes on security, reverse engineering, and building things."
 ---
